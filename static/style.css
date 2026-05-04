@@ -1,0 +1,122 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+/* Background Video */
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+body {
+    background: #282335;
+    color: #b1fbff;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+/* Logo */
+.logo a,
+.logo a:link,
+.logo a:visited {
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: #ffffff;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    text-decoration: none;
+    display: inline-block;
+    cursor: default; /* optional */
+}
+
+.logo:hover {
+    text-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+}
+
+/* Site Header */
+.site-header {
+    border-bottom: 0.5px solid #2a2a2a;
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* Top text */
+.hero {
+    padding: 3rem 2rem 0rem;
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+.hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+
+/* Group Label */
+.section-label {
+    display: block;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #b6b6b6;
+    margin: 0 0 0.8rem;
+    text-align: center;
+}
+
+/* Group Buttons */
+.group-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 0 2rem 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Group Background */
+.group-block {
+    background: rgba(30, 27, 46, 0.6);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.group-block ul { list-style: none; }
+
+.group-block li { border-bottom: 0.5px solid #1a1a1a; }
+
+.group-block li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 0;
+    text-decoration: none;
+    color: #e8e8e8;
+    font-size: 22px;
+    font-weight: 500;
+    transition: color 0.15s, transform 0.15s;
+}
+
+.group-block li a:hover {
+    transform: scale(1.10);
+    color: #ffb1de;
+}
+
+.arrow { display: none; }

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<div class="hero">
+    <h1>Exercise Wiki</h1>
+</div>
+
+<div class="group-grid">
+
+    <div class="group-block">
+        <span class="section-label">Push</span>
+        <ul>
+            {% for group in push_groups %}
+            <li>
+                <a href="/muscle/{{ group['name'] }}">
+                    <span>{{ group['name'] }}</span>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="group-block">
+        <span class="section-label">Pull</span>
+        <ul>
+            {% for group in pull_groups %}
+            <li>
+                <a href="/muscle/{{ group['name'] }}">
+                    <span>{{ group['name'] }}</span>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="group-block">
+        <span class="section-label">Legs</span>
+        <ul>
+            {% for group in leg_groups %}
+            <li>
+                <a href="/muscle/{{ group['name'] }}">
+                    <span>{{ group['name'] }}</span>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="group-block">
+        <span class="section-label">Core</span>
+        <ul>
+            {% for group in core_groups %}
+            <li>
+                <a href="/muscle/{{ group['name'] }}">
+                    <span>{{ group['name'] }}</span>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+{% endblock %}

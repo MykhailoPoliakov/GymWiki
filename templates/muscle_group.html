@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<header class="site-header">
+    <div class="logo">
+        <a href="/">EXERCISE WIKI</a>
+    </div>
+</header>
+
+
+<div class="hero">
+    <h1>{{ muscle_group }}</h1>
+</div>
+
+<ul>
+    {% for exercise in exercises %}
+        <li>
+            <a href="/muscle/{{ group }}/{{ exercise.name }}">{{ exercise.name }}</a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -75,22 +75,6 @@ def add_muscle_group(name):
     conn.close()
 
 
-def delete_muscle_group(name: str) -> None:
-    conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute("SELECT id FROM muscle_groups WHERE name = ?", (name,))
-    group = cursor.fetchone()
-
-    if group:
-        cursor.execute("DELETE FROM exercises WHERE muscle_group_id = ?", (group["id"],))
-        cursor.execute("DELETE FROM muscle_groups WHERE id = ?", (group["id"],))
-    else:
-        print(f"No muscle group named '{name}' found")
-
-    conn.commit()
-    conn.close()
-
-
 # --- Exercises ---
 
 def get_exercises_by_group(muscle_group_id):

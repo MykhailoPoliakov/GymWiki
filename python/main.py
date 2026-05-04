@@ -11,7 +11,7 @@ templates = Jinja2Templates(directory="../templates")
 database.create_tables()
 database.seed_data()
 
-# main page
+# main page (works)
 @app.get("/")
 def home(request: Request):
     all_groups = database.get_all_muscle_groups()
@@ -33,15 +33,18 @@ def home(request: Request):
     })
 
 
-# admin page
-@app.get("/admin")
-def admin(request: Request):
-    pass
-
 # muscle group page
 @app.get("/muscle/{name}")
 def muscle_group(request: Request, name: str):
-    pass
+    all_exercises = database.get_exercises_by_group(name)
+    
+    return templates.TemplateResponse("muscle_group.html", {
+        "request": request,
+        "muscle_group": name,
+        "exercises": all_exercises,
+    })
+
+
 
 @app.get("/muscle/{group}/{exercise_name}")
 def exercise_page(request: Request, group: str, exercise_name: str):
@@ -60,4 +63,10 @@ def exercise_page(request: Request, group: str, exercise_name: str):
         "likes": likes,
         "group": group,
     })
+
+
+# admin page
+@app.get("/admin")
+def admin(request: Request):
+    pass
 
